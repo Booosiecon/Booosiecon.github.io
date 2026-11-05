@@ -6,7 +6,7 @@
   <link href="http://example.com/atom.xml" rel="self"/>
   
   <link href="http://example.com/"/>
-  <updated>2026-08-20T10:22:34.866Z</updated>
+  <updated>2026-11-05T12:00:56.997Z</updated>
   <id>http://example.com/</id>
   
   <author>
@@ -17,11 +17,38 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
+    <title>How-to-Use-DuaSPHysics</title>
+    <link href="http://example.com/2026/11/05/How-to-Use-DuaSPHysics/"/>
+    <id>http://example.com/2026/11/05/How-to-Use-DuaSPHysics/</id>
+    <published>2026-11-05T11:30:19.000Z</published>
+    <updated>2026-11-05T12:00:56.997Z</updated>
+    
+    <content type="html"><![CDATA[<h1 id="introduction">1 Introduction</h1><ul><li><code>MobaXterm</code>: A terminal and remote network toolbox forWindows (macOS users can use other terminals, like iTerm2). We can useit to connect to the CEN-IT environment and run simulations on a 16-coreCPU.</li><li><code>DualSPHysics</code>: A fuild simulation software based on theSPH (Smoothed Particle Hydrodynamics) method. It is widely used tosimulate wave structure interactions, wave breaking and dam breaks.DualSPHysics shows a meshless CFD approach to solve fluid flowequations. It can run on both Linux and Windows.</li><li><code>Paraview</code>: A data analysis and visualizationapplication. In CFD numerical simulations, we use dualsphysics to docomputation, then use paraview to covert computed numerical data intoanimations or images.</li></ul><hr /><h1 id="deploy-duasphysics">2 Deploy DuaSPHysics</h1><ol type="1"><li>Open MobaXterm or other terminal, use your U-number to connect to<code>marin05</code><ul><li><code>ssh -X uXXXXXX@login.cen.uni-hamburg.de</code></li><li><code>ssh -X uXXXXXX@marin05.cen.uni-hamburg.de</code></li><li>Type in your password and press Enter</li></ul></li><li>Git Clone the DuaSPHysics repository into your home directory<ul><li><code>git clone https://github.com/DualSPHysics/DualSPHysics.git</code></li><li>change into the source directory<code>cd DualSPHysics/src/source</code></li><li>compile the CPU solver <code>make -f Makefile_cpu</code>. Compiling<code>JSphCpu.app</code> may take some time, please wait.</li><li>After compiling all source files, the last line usually outputs:<code>--- Compiled Release CPU version ---</code></li><li>The compiled executable file is in <code>bin/linux</code>. You canrun the command to verify its existence:<code>ls -l ~/DualSPHysics/bin/linux/</code>. You’ll find something like<code>DualSPHysics5.4CPU_linux64</code></li></ul></li></ol><hr /><h1 id="build-a-2d-model-and-run-it">3 Build a 2D model and run it</h1><ol type="1"><li><p>Create a new project folder <code>ThorsWell</code> in your homedirectory. Create a subfolder <code>Case1</code> <figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs nix">uxxxxxx<span class="hljs-symbol">/</span><br>├──DualSPHysics<br>└──ThorsWell<br>        └──Case1<br></code></pre></td></tr></table></figure></p></li><li><p>Create 2 files in Case1 folder</p><ul><li><code>Case1_Def.xml</code> : It defines the parameters and theboundary of the tank.</li><li><code>run.sh</code> (Linux) or <code>run.bat</code> (Windows)<figure class="highlight crmsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs crmsh">uxxxxxx/<br>├──DualSPHysics<br>└──ThorsWell<br>       └──Case1<br>        ├──Case1_Def.<span class="hljs-keyword">xml</span><br>       <span class="hljs-title">└──run</span>.sh <br></code></pre></td></tr></table></figure></li></ul></li><li><p>Case1 represents High Tide + Mean Sea State according to ourslides. Its parameters at 1:50 scale are:</p><ul><li>Tank: 15×40×200 (cm)</li><li>water depth: 0.586 cm</li><li>wave height: 4.22 cm</li><li>wave period: 1.414 s</li></ul></li><li><p>Edit the <code>Case1_Def.xml</code> file</p></li><li><p>Edit the <code>run.sh</code> file</p></li><li><p>CD into the Case directory <code>cd ~/ThorsWell/Case1</code>;Grant execution permission <code>chmod +x run.sh</code>; Then run<code>./run.sh</code></p></li></ol><hr /><h1 id="visualization">4 Visualization</h1><ol type="1"><li>Download Paraview</li><li>Import .vtk files into it. Apply the modules and see whathappen.</li></ol>]]></content>
+    
+    
+      
+      
+    <summary type="html">&lt;h1 id=&quot;introduction&quot;&gt;1 Introduction&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;MobaXterm&lt;/code&gt;: A terminal and remote network toolbox for
+Windows (macOS users</summary>
+      
+    
+    
+    
+    <category term="Software" scheme="http://example.com/categories/Software/"/>
+    
+    
+    <category term="Guidance" scheme="http://example.com/tags/Guidance/"/>
+    
+  </entry>
+  
+  <entry>
     <title>Characteristics-of-the-Atmosphere</title>
     <link href="http://example.com/2026/08/19/Characteristics-of-the-Atmosphere/"/>
     <id>http://example.com/2026/08/19/Characteristics-of-the-Atmosphere/</id>
     <published>2026-08-19T16:37:07.000Z</published>
-    <updated>2026-08-20T10:22:34.866Z</updated>
+    <updated>2026-11-05T11:32:13.465Z</updated>
     
     <content type="html"><![CDATA[<p>Finished on Aug 19 📝💻</p><hr /><blockquote><p>📃 移动端阅读提示: iOS/iPad端若无法正常滑动翻页，请点击 <ahref="01-Characteristic-of-the-Atmosphere.pdf">➡️ 全屏阅读</a></p></blockquote><blockquote><p>📃 Note for iOS/iPadOS users: If you cannot scroll through theembedded preview, click <ahref="01-Characteristic-of-the-Atmosphere.pdf">➡️ open</a></p></blockquote><hr /><div class="row">    <embed src="01-Characteristic-of-the-Atmosphere.pdf" width="100%" height="550" type="application/pdf"></div>]]></content>
     
