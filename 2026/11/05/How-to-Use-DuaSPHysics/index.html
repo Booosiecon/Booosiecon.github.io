@@ -1,0 +1,1026 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/favicon.ico">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Hengxi">
+  <meta name="keywords" content="关键词在这里">
+  
+    <meta property="og:type" content="article">
+<meta property="og:title" content="How to Use DualSPHysics">
+<meta property="og:url" content="http://example.com/2026/11/05/How-to-Use-DuaSPHysics/index.html">
+<meta property="og:site_name" content="趴会网线">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/images/blowhole_model.png">
+<meta property="article:published_time" content="2026-11-05T11:30:19.000Z">
+<meta property="article:modified_time" content="2026-12-15T20:27:52.904Z">
+<meta property="article:author" content="Hengxi">
+<meta property="article:tag" content="Guidance">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="http://example.com/images/blowhole_model.png">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>How to Use DualSPHysics - 趴会网线</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/macpanel.css">
+<link rel="stylesheet" href="https://at.alicdn.com/t/c/font_5214207_iflsnaak51p.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":90,"cursorChar":" ","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="趴会网线" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong class="navbar-title">Oceanography</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-PlanetOutline"></i>
+                <span>Language</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/" target="_self">
+                    
+                    <span>简体中文</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/eng/" target="_self">
+                    
+                    <span>English</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/images/blowhole_model.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.1)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="How to Use DualSPHysics"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-05 12:30" pubdate>
+          2026年11月5日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          367 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          4 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="busuanzi_container_page_pv" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="busuanzi_value_page_pv"></span>次
+        </span>
+        
+
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">How to Use DualSPHysics</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="introduction">1 Introduction</h1>
+<ul>
+<li><p><a target="_blank" rel="noopener" href="https://mobaxterm.mobatek.net/">MobaXterm</a>: A
+terminal and remote network toolbox for Windows (macOS users can use
+other terminals, like iTerm2). We can use it to connect to the CEN-IT
+environment or other CPU servers to and run simulations. If CPU cannot
+meet your needs, try using a GPU server.</p></li>
+<li><p><a target="_blank" rel="noopener" href="https://dual.sphysics.org/">DualSPHysics</a>: A fluid
+simulation software based on the SPH (Smoothed Particle Hydrodynamics)
+method. It is widely used to simulate wave structure interactions, wave
+breaking and dam breaks. DualSPHysics uses a meshless CFD approach to
+solve fluid flow equations. It can run on both <strong>Linux</strong>
+and Windows environment.</p></li>
+<li><p><a target="_blank" rel="noopener" href="https://www.paraview.org/">ParaView</a>: A data analysis
+and visualization application. In CFD numerical simulations, we use
+dualsphysics to do computation, then use ParaView to covert computed
+numerical data into animations or images. It supports sevaral export
+formats.</p></li>
+</ul>
+<hr />
+<h1 id="deploy-dualsphysics">2 Deploy DualSPHysics</h1>
+<blockquote>
+<p>✨ <strong>This guide is written for Linux environments.</strong>
+Whether you use a CPU or a GPU, plz make sure your server runs on a
+Linux system.</p>
+<p>🌠 <strong>There’re 2 ways to get DualSPHysics.</strong> I will show
+① in Section 2.1 and ② in Section 2.2. Choose your fav way.</p>
+<blockquote>
+<p>① <code>git clone</code>;<br />
+② Download the <code>.zip</code> package from the official website.</p>
+</blockquote>
+<p>💫 By the way, the GitHub version only contains the core single-phase
+solver (water wave simulation), which doesn’t support two-phase
+simulations (water-air simulation). If you want to run a complex case,
+<strong>download the package directly from the website</strong> instead
+of using <code>git clone</code>.</p>
+</blockquote>
+<hr />
+<h2 id="if-you-use-cen-it-cpu">2.1 If you use CEN-IT CPU</h2>
+<ol type="1">
+<li><p>Open MobaXterm or other terminal, use your U-number to connect to
+<code>marin05</code>,</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh -X uXXXXXX@login.cen.uni-hamburg.de<br>ssh -X uXXXXXX@marin05.cen.uni-hamburg.de<br></code></pre></td></tr></table></figure></p>
+<ul>
+<li>Type in your password and press Enter.</li>
+</ul></li>
+<li><p>Git Clone the DuaSPHysics repository into your home directory</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">git <span class="hljs-built_in">clone</span> https://github.com/DualSPHysics/DualSPHysics.git<br></code></pre></td></tr></table></figure></p>
+<ul>
+<li>cd to the source directory <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> DualSPHysics/src/source<br></code></pre></td></tr></table></figure></li>
+</ul></li>
+<li><p>Compile the CPU solver. Compiling <code>JSphCpu.app</code> may
+take some time, plz wait.</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">make -f Makefile_cpu<br></code></pre></td></tr></table></figure></p>
+<ul>
+<li>After compiling all source files, the last line usually outputs:
+<code>--- Compiled Release CPU version ---</code></li>
+<li>The compiled executable file is in <code>bin/linux</code>. You can
+run the command to verify its existence: <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">ls</span> -l ~/DualSPHysics/bin/linux/<br></code></pre></td></tr></table></figure> You’ll find
+something like <code>DualSPHysics5.4CPU_linux64</code>, which means the
+deployment is done.</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="if-you-use-other-cpus">2.2 If you use other CPUs</h2>
+<ul>
+<li><p>For other CPU servers, if you choose <code>git clone</code>
+(Method ①), the steps are almost the same as step 2 and step 3 in
+Section 2.1. You may need to load <code>gcc</code> first in case your
+environment doesn’t have it loaded by default. <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">module load gcc<br></code></pre></td></tr></table></figure></p></li>
+<li><p>If you choose Method ②, follow the steps below:</p>
+<ol type="1">
+<li><p>Directly download the <code>.zip</code> package from <a
+target="_blank" rel="noopener" href="https://dual.sphysics.org/downloads/">DualSPHysics</a>. The latest
+one is <code>DualSPHysics_v5.4.3.zip</code>.</p></li>
+<li><p>If you use a local environment, just unzip it. If you are on a
+remote server, use MobaXterm or other terminals to upload the package
+and unzip it in your remote environment.</p></li>
+<li><p>The executable files are pre-compiled in the
+<code>DualSPHysics_v5.4/</code> folder and ready to use. But I strongly
+suggest recompiling them to match your server’s environment:</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">module load gcc<br><span class="hljs-built_in">cd</span> DualSPHysics_v5.4/src/source<br>make -f Makefile_cpu<br></code></pre></td></tr></table></figure></p></li>
+</ol></li>
+</ul>
+<hr />
+<h2 id="if-you-use-linux-gpus">2.3 If you use Linux GPUs</h2>
+<blockquote>
+<p>✨Note: This section is only for GPUs with CUDA, since other GPUs
+like AMD don’t work well with DualSPHysics (though it supports AMD in
+the latest version).</p>
+<p>💫 Although method ① and ② are available for GPU just like CPU, I
+suggest using method ② here.</p>
+</blockquote>
+<ol type="1">
+<li><p>Download <code>.zip</code> package from <a
+target="_blank" rel="noopener" href="https://dual.sphysics.org/downloads/">DualSPHysics</a>.</p></li>
+<li><p>Connect to your GPU server and check the environment first:</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">nvidia-smi<br>nvcc --version<br>g++ --version<br></code></pre></td></tr></table></figure></p>
+<ul>
+<li><p>If it shows <code>nvcc: command not found</code>, normally CUDA
+is already installed on the system. You need to add it to your PATH
+manually:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">ls</span> -d /usr/local/cuda*<br><span class="hljs-built_in">export</span> PATH=/usr/local/cuda/bin:<span class="hljs-variable">$PATH</span><br><span class="hljs-built_in">export</span> LD_LIBRARY_PATH=/usr/local/cuda/lib64:<span class="hljs-variable">$LD_LIBRARY_PATH</span><br>nvcc --version<br></code></pre></td></tr></table></figure></li>
+<li><p>If you want the system to remember <code>nvcc</code> next time
+you open the terminal, type:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;export PATH=/usr/local/cuda/bin:$PATH&#x27;</span> &gt;&gt; ~/.bashrc<br><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH&#x27;</span> &gt;&gt; ~/.bashrc<br></code></pre></td></tr></table></figure></li>
+</ul></li>
+<li><p>Upload the <code>.zip</code> package to your target folder on the
+server and unzip it:</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> /path/to/your/folder<br>unzip DualSPHysics_v5.4.3.zip<br><span class="hljs-built_in">ls</span><br></code></pre></td></tr></table></figure></p>
+<p>The last output will be
+<code>DualSPHysics_v5.4  DualSPHysics_v5.4.3.zip</code> or something
+like that.</p></li>
+<li><p>cd to the <code>source</code> folder. (You can open
+<code>Makefile</code> under <code>source</code> folder to adjust the
+CUDA settings for your GPU before the next step.)</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> DualSPHysics_v5.4/src/source<br></code></pre></td></tr></table></figure></p></li>
+<li><p>Compilation and verification: <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">make -f Makefile<br><span class="hljs-built_in">ls</span> -l ../../bin/linux/<br></code></pre></td></tr></table></figure> If
+<code>DualSPHysics5.4_linux64</code> is printed in the list, the
+compilation is successful.</p></li>
+</ol>
+<hr />
+<h1 id="the-structure-of-dualsphysics">3 The structure of
+DualSPHysics</h1>
+<h2 id="main-folder-stucture">3.1 Main Folder Stucture</h2>
+<p>Inside the <code>DualSPHysics_v5.4</code> root directory, there’re
+some key folders:</p>
+<ul>
+<li><code>bin/Linux/</code>: stores all compiled <code>.exe</code></li>
+<li><code>src/</code>: stores the C++ and CUDA source code</li>
+<li>💫 <code>examples/</code>: stores some cases which are ready to
+run</li>
+<li><code>doc/</code>: official guide and help doc</li>
+</ul>
+<hr />
+<h2 id="required-files-for-running-a-case">3.2 Required files for
+running a case</h2>
+<p>Now I use <code>examples/main/01_DamBreak</code> as an example to
+show the files you need when you want to run your case.</p>
+<ol type="1">
+<li><p>cd to the <code>DamBreak</code> folder and list all the files in
+it:</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> /path/to/your/folder/DualSPHysics_v5.4/examples/main/01_DamBreak<br><span class="hljs-built_in">ls</span><br></code></pre></td></tr></table></figure></p></li>
+<li><p>You’ll see a list of files. The green ones (.bat) are for
+Windows, while the grey ones (.sh) are for Linux. You need to assign
+perimission before you run them:</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">chmod</span> +x *.sh<br><span class="hljs-built_in">ls</span><br></code></pre></td></tr></table></figure></p></li>
+<li><p>Now all the .bat and .sh files are green. For Linux, you only
+need <strong>2 files</strong> to run a case, other files are
+optional.</p>
+<ul>
+<li><p><code>.xml</code> file (e.g. <code>CaseDambreak_Def.xml</code>):
+It defines the simulation setup, you can write geometry, particles,
+boundary properties and balahbalah into the file.</p></li>
+<li><p><code>.sh</code> file
+(e.g. <code>xCaseDambreak_linux64_GPU.sh</code>): The Bash script
+contains the whole workflow.</p></li>
+</ul></li>
+<li><p>You can also upload your own external files (such as topography
+files like <code>.stl</code>/<code>.vtk</code>) to the case folder.
+DualSPHysics will read them automatically when you run the
+<code>.sh</code> script. <strong>Make sure you refer to their filenames
+inside the <code>.xml</code> file in advance.</strong></p></li>
+</ol>
+<hr />
+<h1 id="build-a-numerical-model-and-run-it">4 Build a numerical model
+and run it</h1>
+<p>Here I use the Thorswell-Blowhole case as an example to show how to
+run a numerical model and what the output files look like.</p>
+<ol type="1">
+<li><p>Create a new project folder <code>Blowhole/</code> under
+<code>examples/main/</code> folder.</p></li>
+<li><p>Upload the files I provide down below to
+<code>Blowhole/</code>.</p>
+<ul>
+<li><a href="/downloads/tank.stl" download>tank.stl</a></li>
+<li><a href="/downloads/WaveTank_Def.xml" download>WaveTank_Def.xml</a></li>
+<li><a href="/downloads/xWaveTank_linux64_CPU.sh" download>xWaveTank_linux64_CPU.sh</a></li>
+</ul></li>
+<li><p>Then you got a CPU run case like that:</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">Blowhole/<br>├── tank.stl               <br>├── WaveTank_Def.xml<br>└── xWaveTank_linux64_CPU.sh<br></code></pre></td></tr></table></figure></p></li>
+<li><p>cd to <code>Blowhole</code> folder, and grant permission to the
+bash script, then run the simulation:</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> /path/to/your/folder/DualSPHysics_v5.4/examples/main/Blowhole<br><span class="hljs-built_in">chmod</span> +x *.sh<br>./xWaveTank_linux64_CPU.sh<br></code></pre></td></tr></table></figure></p></li>
+<li><p>It may take a long time. Once the simulation finishes, you’ll
+find the outputs under the <code>WaveTank_out/</code> folder.</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs bash">WaveTank_out/<br>├── Run.out<br>├── Run.csv<br>├── WaveTank.bi4<br>├── WaveTank_Bound.vtk<br>├── data/<br>│   ├── Part_0000.bi4<br>│   ├── ...<br>│   └── Part_0200.bi4<br>└── particles/<br>    ├── PartFluid_0000.vtk<br>    ├── ...<br>    └── PartFluid_0200.vtk<br></code></pre></td></tr></table></figure></p></li>
+<li><p>Download <code>particles/</code> folder and
+<code>WaveTank_Bound.vtk</code> file to your local computer for further
+analysis.</p>
+<ul>
+<li><code>WaveTank_out/particles/</code>: stores the fluid particle
+files.</li>
+<li><code>WaveTank_out/WaveTank_Bound.vtk</code>: the solid boundary
+file.</li>
+</ul></li>
+</ol>
+<blockquote>
+<p>P.S: The fluid particle files are stored as a sequence of files. For
+example, for a 20s simulation with 0.1s output interval, it generates
+201 frames (from <code>PartFluid_0000.vtk</code> to
+<code>PartFluid_0200.vtk</code>). When you import them into ParaView,
+the files will be automatically recognized as a single group.</p>
+</blockquote>
+<hr />
+<h1 id="visualization-to-be-continued">5 Visualization (to be
+continued)</h1>
+<ol type="1">
+<li><p>Download ParaView and open it.</p></li>
+<li><p>Import <code>.vtk</code> group files from <code>particles</code>
+folder and <code>WaveTank_Bound.vtk</code> file into it. Apply the
+modules and see what happens.</p></li>
+<li><p>Here is the simulation result:</p></li>
+</ol>
+<video controls width="100%" preload="metadata">
+<source src="/downloads/2layouts_20swave.mp4" type="video/mp4">
+</video>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Software/" class="category-chain-item">Software</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Guidance/" class="print-no-link">#Guidance</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>How to Use DualSPHysics</div>
+      <div>http://example.com/2026/11/05/How-to-Use-DuaSPHysics/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Hengxi</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月5日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/08/19/Characteristics-of-the-Atmosphere/" title="Characteristics-of-the-Atmosphere">
+                        <span class="hidden-mobile">Characteristics-of-the-Atmosphere</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="waline"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#waline', function() {
+      Fluid.utils.createCssLink('https://registry.npmmirror.com/@waline/client/2.15.8/files/dist/waline.css')
+      Fluid.utils.createScript('https://registry.npmmirror.com/@waline/client/2.15.8/files/dist/waline.js', function() {
+        var options = Object.assign(
+          {"enable":true,"shortname":"fluid","serverURL":"https://waline-one-azure.vercel.app/","path":"window.location.pathname","locale":{"placeholder":"any idea?"},"dark":"html[data-user-color-scheme=\"dark\"]","meta":["nick","mail","link"],"requiredMeta":["nick"],"emoji":["https://unpkg.com/@waline/emojis@1.4.0/weibo","https://unpkg.com/@waline/emojis@1.4.0/tw-emoji"],"search":false,"wordLimit":0,"pageSize":10},
+          {
+            el: '#waline',
+            path: window.location.pathname
+          }
+        )
+        Waline.init(options);
+        Fluid.utils.waitElementVisible('#waline .vcontent', () => {
+          var imgSelector = '#waline .vcontent img:not(.vemoji)';
+          Fluid.plugins.imageCaption(imgSelector);
+          Fluid.plugins.fancyBox(imgSelector);
+        })
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  <div>
+  <span id="timeDate">正在载入天数...</span>
+  <span id="times">载入时分秒...</span>
+  <script>
+  var now = new Date();
+  function createtime(){
+      var grt= new Date("02/11/2025 00:00:00");
+      now.setTime(now.getTime()+250);
+      days = (now - grt ) / 1000 / 60 / 60 / 24;
+      dnum = Math.floor(days);
+      hours = (now - grt ) / 1000 / 60 / 60 - (24 * dnum);
+      hnum = Math.floor(hours);
+      if(String(hnum).length ==1 ){
+          hnum = "0" + hnum;
+      }
+      minutes = (now - grt ) / 1000 /60 - (24 * 60 * dnum) - (60 * hnum);
+      mnum = Math.floor(minutes);
+      if(String(mnum).length ==1 ){
+                mnum = "0" + mnum;
+      }
+      seconds = (now - grt ) / 1000 - (24 * 60 * 60 * dnum) - (60 * 60 * hnum) - (60 * mnum);
+      snum = Math.round(seconds);
+      if(String(snum).length ==1 ){
+                snum = "0" + snum;
+      }
+      document.getElementById("timeDate").innerHTML = "🚢 已持续航行&nbsp"+dnum+"&nbsp天";
+      document.getElementById("times").innerHTML = hnum + "&nbsp时&nbsp" + mnum + "&nbsp分&nbsp" + snum + "&nbsp秒";
+  }
+  setInterval("createtime()",250);
+  </script>
+</div>
+
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <i class="iconfont icon-pen"></i> <a href="https://booosiecon.github.io/atom.xml" target="_blank" rel="nofollow noopener"><i class="iconfont icon-rss"></i>RSS</a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+  
+<script src="/js/love.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
