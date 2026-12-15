@@ -27,7 +27,7 @@
 <meta property="og:description" content="1 Introduction  MobaXterm: A terminal and remote network toolbox for Windows (macOS users can use other terminals, like iTerm2). We can use it to connect to the CEN-IT environment or other CPU se">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-05T11:30:19.000Z">
-<meta property="article:modified_time" content="2026-12-15T13:31:50.162Z">
+<meta property="article:modified_time" content="2026-12-15T14:23:59.734Z">
 <meta property="article:author" content="Hengxi">
 <meta property="article:tag" content="Guidance">
 <meta name="twitter:card" content="summary_large_image">
@@ -263,7 +263,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          354 字
+          356 字
         
       </span>
     
@@ -332,12 +332,12 @@ terminal and remote network toolbox for Windows (macOS users can use
 other terminals, like iTerm2). We can use it to connect to the CEN-IT
 environment or other CPU servers to and run simulations. If CPU cannot
 meet your needs, try using a GPU server.</p></li>
-<li><p><a target="_blank" rel="noopener" href="https://dual.sphysics.org/">DualSPHysics</a>: A fuild
+<li><p><a target="_blank" rel="noopener" href="https://dual.sphysics.org/">DualSPHysics</a>: A fluid
 simulation software based on the SPH (Smoothed Particle Hydrodynamics)
 method. It is widely used to simulate wave structure interactions, wave
 breaking and dam breaks. DualSPHysics shows a meshless CFD approach to
-solve fluid flow equations. It can run on <strong>Linux</strong>
-enviroment.</p></li>
+solve fluid flow equations. It can run on both <strong>Linux</strong>
+and Windows environment.</p></li>
 <li><p><a target="_blank" rel="noopener" href="https://www.paraview.org/">Paraview</a>: A data analysis
 and visualization application. In CFD numerical simulations, we use
 dualsphysics to do computation, then use paraview to covert computed
@@ -350,9 +350,10 @@ formats.</p></li>
 <p>✨ Note: <strong>This guide is written for Linux
 environments.</strong> Whether you use a CPU or a GPU, plz make sure
 your server runs on a Linux system.</p>
-<p>🌠 There’re 2 ways to get DualSPHysics. ① <code>git clone</code>; ②
-download the <code>.zip</code> package from the official website. I will
-show ① in Section 2.1 and ② in Section 2.2. Choose your fav way.</p>
+<p>🌠 <strong>There’re 2 ways to get DualSPHysics. ①
+<code>git clone</code>; ② download the <code>.zip</code> package from
+the official website. I will show ① in Section 2.1 and ② in Section 2.2.
+Choose your fav way.</strong></p>
 <p>💫 By the way, the GitHub version only contains the core single-phase
 solver (water wave simulation), which doesn’t support two-phase
 simulations (water-air simulation). If you want to run a complex case,
@@ -374,7 +375,7 @@ of using <code>git clone</code>.</p>
 <li>cd to the source directory <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> DualSPHysics/src/source<br></code></pre></td></tr></table></figure></li>
 </ul></li>
 <li><p>Compile the CPU solver. Compiling <code>JSphCpu.app</code> may
-take some time, please wait.</p>
+take some time, plz wait.</p>
 <p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">make -f Makefile_cpu<br></code></pre></td></tr></table></figure></p>
 <ul>
 <li>After compiling all source files, the last line usually outputs:
@@ -401,16 +402,16 @@ one is <code>DualSPHysics_v5.4.3.zip</code>.</p></li>
 remote server, use MobaXterm or other terminals to upload the package
 and unzip it in your remote environment.</p></li>
 <li><p>The executable files are pre-compiled in the
-<code>DualSPHysics</code> folder and ready to use. But I strongly
-suggest recompiling them to match your server’s environment:
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">module load gcc<br><span class="hljs-built_in">cd</span> DualSPHysics_v5.4/src/source<br>make -f Makefile_cpu<br></code></pre></td></tr></table></figure></p></li>
+<code>DualSPHysics_v5.4/</code> folder and ready to use. But I strongly
+suggest recompiling them to match your server’s environment:</p>
+<p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">module load gcc<br><span class="hljs-built_in">cd</span> DualSPHysics_v5.4/src/source<br>make -f Makefile_cpu<br></code></pre></td></tr></table></figure></p></li>
 </ol></li>
 </ul>
 <hr />
 <h2 id="if-you-use-linux-gpus">2.3 If you use Linux GPUs</h2>
 <blockquote>
 <p>✨Note: This section is only for GPUs with CUDA, since other GPUs
-like AMD don’t work well with DualSPHysics (But it also supports AMD in
+like AMD don’t work well with DualSPHysics (though it supports AMD in
 the latest version).</p>
 <p>💫 Although method ① and ② are available for GPU just like CPU, I
 suggest using method ② here.</p>
@@ -457,8 +458,8 @@ run</li>
 <li><code>doc/</code>: official guide and help doc</li>
 </ul>
 <hr />
-<h1 id="required-files-for-running-a-case">3.2 Required files for
-running a case</h1>
+<h2 id="required-files-for-running-a-case">3.2 Required files for
+running a case</h2>
 <p>Now I use <code>examples/main/01_DamBreak</code> as an example to
 show the files you need when you want to run your case.</p>
 <ol type="1">
@@ -511,14 +512,14 @@ find the outputs under the <code>WaveTank_out/</code> folder.</p>
 <p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs bash">WaveTank_out/<br>├── Run.out<br>├── Run.csv<br>├── WaveTank.bi4<br>├── WaveTank_Bound.vtk<br>├── data/<br>│   ├── Part_0000.bi4<br>│   ├── ...<br>│   └── Part_0200.bi4<br>└── particles/<br>    ├── PartFluid_0000.vtk<br>    ├── ...<br>    └── PartFluid_0200.vtk<br></code></pre></td></tr></table></figure></p></li>
 <li><p>Download <code>particles/</code> folder and
 <code>WaveTank_Bound.vtk</code> file to your local computer for further
-analysis.</p></li>
-</ol>
+analysis.</p>
 <ul>
 <li><code>WaveTank_out/particles/</code>: stores the fluid particle
 files.</li>
 <li><code>WaveTank_out/WaveTank_Bound.vtk</code>: the solid boundary
 file.</li>
-</ul>
+</ul></li>
+</ol>
 <hr />
 <h1 id="visualization-to-be-finished">5 Visualization (to be
 finished)</h1>
